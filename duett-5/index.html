@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15152d">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>BARBOCZ Karaoke</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio.css?v=5">
+<script defer src="takes.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<main>
+<header>
+ <span class="brand"><svg aria-hidden="true" viewBox="0 0 42 32"><path d="M3 19Q21 -12 39 19M6 22Q14 19 21 22T37 22M10 28Q15 25 21 28T33 28" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round"/><circle cx="21" cy="14" r="5" fill="currentColor"/></svg>BARBOCZ <span>Karaoke</span></span>
+ <button class="plain" id="openTakes" hidden>Aufnahmen <span id="amount"></span></button>
+</header>
+<section class="hero" id="hero">
+<svg viewBox="0 0 600 184" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="100%"><stop stop-color="#16162f"/><stop offset=".36" stop-color="#55365c"/><stop offset=".65" stop-color="#c16877"/><stop offset=".83" stop-color="#ffac74"/><stop offset="1" stop-color="#ffd690"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="100%"><stop stop-color="#c57177"/><stop offset=".42" stop-color="#64385f"/><stop offset="1" stop-color="#22203e"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="100%"><stop stop-color="#fffad1"/><stop offset="1" stop-color="#ffc16b"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H600V143H0z"/>
+ <path d="M216 136a84 84 0 1 1 168 0m-147 0a63 63 0 1 1 126 0m-109 0a46 46 0 1 1 92 0" fill="none" stroke="#ffe0a0" opacity=".4"/>
+ <circle cx="300" cy="131" r="32" fill="url(#sun)"/>
+ <path fill="#bf6573" d="M0 100l77 -32 48 32 40 -10 42 24 26 -6 33 23 37 10 54 -11 43 -26 45 13 60 -34 26 9 69 -32v87H0"/>
+ <path fill="#894865" d="M0 91l47 11 22 -6 48 21 30 -9 36 18 42 -3 32 17 75 2 55 -12 77 -20 29 5 38 -12 69 14v29H0"/>
+ <path fill="#40294f" d="M0 95l50 23 42 -6 68 19 58 11h170l66 -15 25 4 72 -21 49 9v32H0"/>
+ <path fill="url(#water)" d="M0 142H600V184H0z"/>
+ <path d="M240 143h113m-91 3h49m-18 2h45m-31 2h13m-45 0h19m-52 3h62m-15 2h31m-7 2h36m-65 3h40m-24 3h19m-74 -1h35m18 4h19m-26 3h14m-41 4h43" fill="none" stroke="#ffcd88" stroke-linecap="round" opacity=".85"/>
+ <path d="M410 151v-45" stroke="#412145" stroke-width="1.5"/><path d="M408 109v36h-28q20 -15 28 -36m5 11 15 25h-15z" fill="#ffe4ba"/><path d="M379 149h58l-9 5h-40z" fill="#38203d"/>
+ <path d="M139 85q6 -1 9 4 4 -8 12 -8m-44 13q5 0 7 3 2 -5 7 -6m50 -17q3 -1 6 3 4 -5 8 -5" fill="none" stroke="#331e3d" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div><h1 id="title">Mitsingen</h1><p id="subtitle">Dein persönlicher Liedlink</p></div>
+</section>
+<section id="gate" class="panel">
+<h2 id="lock">Lied öffnen</h2>
+<p id="info" role="status">Öffne den vollständigen Liedlink in Chrome oder Safari. Falls hier nichts passiert, kopiere ihn aus deiner Nachricht direkt in den Browser.</p>
+<div id="unlockBox" hidden><label for="key">Liedcode oder vollständiger Link</label><input id="key" type="password" placeholder="Hier einsetzen" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="unlock">Öffnen</button></div>
+<button id="retry" hidden>Erneut laden</button>
+<noscript>Für die Textanzeige und Aufnahme muss JavaScript eingeschaltet sein.</noscript>
+</section>
+<div id="studio" hidden>
+<div id="roles" class="switch" hidden role="group" aria-label="Gesangsrolle"></div>
+<section class="panel lyrics" aria-label="Mitlaufender Liedtext">
+ <div id="badge">Einsatz</div>
+ <div id="pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div id="words" lang="en"></div>
+ <progress id="phrase" value="0" max="1" aria-label="Fortschritt der Zeile"></progress>
+ <div id="after"><span id="nextFlag">Danach</span> <span id="next" lang="en"></span></div>
+</section>
+<section class="desk">
+ <div class="timeline"><span id="pos">0:00</span><input id="seek" type="range" min="0" value="0" step=".05" aria-label="Liedstelle"><span id="duration"></span></div>
+ <nav aria-label="Wiedergabe und Aufnahme">
+  <button id="zero" aria-label="Zum Anfang"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="play"><span class="symbol"></span><span id="playText">Üben</span></button>
+  <button id="rec"><span class="symbol"></span><span id="recText">Aufnehmen</span></button>
+ </nav>
+ <div id="signal" hidden><span id="timer">Mikrofon</span><meter id="meter" min="0" max="1" value="0" aria-label="Pegel"></meter><span id="peak"></span></div>
+ <div id="practice" role="group" aria-label="Mitsingen üben">
+  <button type="button" id="entry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v14m4-14 11 7-11 7z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg>Mein Einsatz</button>
+  <button type="button" id="repeat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 3 3 3-3 3M5 11v-1a4 4 0 0 1 4-4h9m-9 9-3 3 3 3m10-8v1a4 4 0 0 1-4 4H6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg>Zeile üben</button>
+ </div>
+ <div id="choruses" role="group" aria-label="Refrains direkt hören"></div>
+ <p id="status" role="status">Wähle deine Rolle und tippe auf „Mein Einsatz“.</p>
+ <div class="switch" role="group" aria-label="Begleitung">
+ <button id="guide" aria-pressed="true">Mit Gesang</button><button id="instrument" aria-pressed="false">Nur Orchester</button></div>
+ <div class="volume"><label for="volume">Musiklautstärke</label><output id="voltext" for="volume">85 %</output><input type="range" min="0" max="1" value="0.85" step="0.01" id="volume"></div>
+</section>
+<section id="takes" tabindex="-1" hidden>
+ <h2>Deine Aufnahmen</h2><p class="muted">Nur deine Mikrofonspur. Sichere gute Aufnahmen zusätzlich in deinen Dateien. Browserdaten können verloren gehen.</p><div id="results"></div>
+ <button class="plain" id="back">Zurück zum Lied</button>
+</section>
+<details id="all"><summary>Deine Liedzeilen</summary><p>Tippe auf eine Zeile und dann auf „Zeile üben“. Nach der Zeile hält die Musik an.</p><div id="lines"></div></details>
+<details><summary>So übst du und nimmst auf</summary><p>Wähle deinen Namen und „Mit Gesang“. Du hörst deine KI-Übungsstimme. Ein leises Klavier spielt die Melodie mit. Bei „Beide“ hörst du das Duett. „Nur Orchester“ schaltet den Gesang aus.</p><p>„Mein Einsatz“ und die Refrain-Tasten starten vier Schläge vor dem Einsatz. Mit „Zeile üben“ hörst du nur die angezeigte Zeile. Nach zwei Schlägen Vorlauf singst du mit. Tippe zum Wiederholen noch einmal darauf.</p><p>Öffne den vollständigen Link auf Android in Chrome oder auf dem iPhone in Safari. Verwende Kopfhörer und lass das Fenster beim Singen offen. Du kannst beide Begleitungen auch zur Aufnahme wählen.</p><p>Tippe auf „Aufnehmen“ und erlaube den Mikrofonzugriff. Nach drei Sekunden beginnt die Musik. Die goldene Wortgruppe zeigt dir, wo du gerade bist. Mit „Stopp“ beendest du die Aufnahme.</p><p>Spiele deine Stimme ab. Wähle „Datei sichern“ oder teile die Aufnahme selbst über WhatsApp. Prüfe die Datei vor dem Schließen. Die Aufnahme wird nie automatisch verschickt.</p></details>
+<p class="foot">Das Lied ist verschlüsselt. Jede Person mit dem vollständigen Link kann es öffnen. Deine Aufnahme bleibt in diesem Browser, bis du sie speicherst oder teilst.</p>
+</div>
+</main></body></html>
