@@ -434,16 +434,19 @@ async function fetchPacket(){
   local.remove();return u.buffer;
  }
  const ac=new AbortController();
- const timer=setTimeout(()=>ac.abort(),75000);
+ // Auf langsamen Netzen nur bei ausbleibendem Fortschritt abbrechen.
+ let timer;
+ const rearm=(ms=75000)=>{clearTimeout(timer);timer=setTimeout(()=>ac.abort(),ms)};
+ rearm();
  try{
    const resp=await fetch('./song.bin',{signal:ac.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
    if(!resp.ok)throw Error('Download');
-   if(!resp.body?.getReader)return await resp.arrayBuffer();
+   if(!resp.body?.getReader){rearm(240000);return await resp.arrayBuffer()}
    const length=Number(resp.headers.get('content-length')), reader=resp.body.getReader(), chunks=[];
    let loaded=0;
    for(;;){
      const {value,done}=await reader.read();if(done)break;
-     loaded+=value.length;chunks.push(value);
+     if(value.length)rearm();loaded+=value.length;chunks.push(value);
      $('info').textContent='Lied wird geladen · '+(length>0?Math.min(100,Math.floor(100*loaded/length))+' %':(loaded/1e6).toFixed(1)+' MB');
    }
    const data=new Uint8Array(loaded);let p=0;for(const c of chunks){data.set(c,p);p+=c.length}
