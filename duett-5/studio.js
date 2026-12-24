@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const files=new Map(), unsafe=new Set();
-let cfg, tracks, mode='guide', phase='idle', here=0, ctx, gain, source, buffer, buffered='', serial=0;
+let cfg, tracks, mode=new URLSearchParams(location.search).get('mode')==='instrument'?'instrument':'guide', phase='idle', here=0, ctx, gain, source, buffer, buffered='', serial=0;
 let start=0, from=0, recorder=null, stream=null, input=null, analyser=null, levels, raf, interval, due=0, screenLock=null, mark=-1;
 const note=(s,warn=false)=>{$('status').textContent=s;$('status').classList.toggle('warn',warn)};
 let startup, countGuard;
@@ -197,7 +197,8 @@ function wire(){
    note(guideInfo());
   };
  }
- locked('idle');paint(0);
+ for(const opt of ['guide','instrument'])$(opt).setAttribute('aria-pressed',String(mode===opt));
+ locked('idle');paint(0);note(guideInfo());
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)note('Zum Aufnehmen den vollständigen Link direkt in Chrome oder Safari öffnen. Hier kannst du üben.',true);
  TakeStore.list(cfg.songId).then(takes=>{for(const t of takes.reverse())show(t,true)}).catch(()=>note('Browser kann Aufnahmen hier nicht behalten. Sichere sie nach jedem Durchgang als Datei.',true));
 }
